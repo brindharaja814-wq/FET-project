@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Student Skill Exchange</title>
+    <link rel="stylesheet" href="fet3.css">
+    <script src="fet3.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">Skill<span>Bridge</span></div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('skills')">Explore Skills</button>
+        <button onclick="showPage('students')">Students</button>
+        <button onclick="showPage('upload')">Upload Skills</button>
+        <button onclick="showPage('connections')">Connections</button>
+    </nav>
+
+    <div class="account">
+        <span id="accountName">Guest</span>
+        <button id="loginButton" onclick="openAuth('login')">Login / Join</button>
+        <button id="logoutButton" class="hidden" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div>
+                <p class="tagline">LEARN TOGETHER. GROW TOGETHER.</p>
+                <h1>Share your skills.<br>Discover new skills.</h1>
+                <p>
+                    SkillBridge connects students who want to learn
+                    new skills with students who can teach them.
+                    Exchange knowledge and grow together!
+                </p>
+                <button class="primary-btn" onclick="showPage('students')">
+                    Explore Students
+                </button>
+                <button class="secondary-btn" onclick="showPage('skills')">
+                    Explore Skills
+                </button>
+            </div>
+        </div>
+
+        <h2 class="section-heading">How SkillBridge Works</h2>
+
+        <div class="steps">
+            <div class="step-card">
+                <h3>01. Create Profile</h3>
+                <p>Register and tell others what you can teach and what you want to learn.</p>
+            </div>
+
+            <div class="step-card">
+                <h3>02. Find Students</h3>
+                <p>Explore different skills and find students with matching interests.</p>
+            </div>
+
+            <div class="step-card">
+                <h3>03. Connect</h3>
+                <p>Send a connection request and wait for the other student to accept.</p>
+            </div>
+
+            <div class="step-card">
+                <h3>04. Exchange Skills</h3>
+                <p>Teach each other, plan sessions and learn together.</p>
+            </div>
+        </div>
+
+        <div class="exchange-intro">
+            <h2>What makes SkillBridge different?</h2>
+            <p>
+                Students do not need to pay for lessons. They exchange
+                their knowledge. One student teaches a skill while
+                learning another skill from their partner.
+            </p>
+            <button class="primary-btn" onclick="showPage('upload')">
+                Start Your Skill Exchange
+            </button>
+        </div>
+    </section>
+
+
+    <!-- EXPLORE ALL SKILLS PAGE -->
+    <section id="skills" class="page">
+        <h1>Explore All Skills</h1>
+        <p class="subtitle">
+            Discover skills shared by students in the SkillBridge community.
+        </p>
+
+        <div class="search-area">
+            <input type="text" id="skillSearch"
+                   placeholder="Search for a skill...">
+            <select id="skillCategoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Programming">Programming</option>
+                <option value="Design">Design</option>
+                <option value="Languages">Languages</option>
+                <option value="Creative Arts">Creative Arts</option>
+                <option value="Academic">Academic</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div id="skillDirectory" class="skill-grid"></div>
+        <p id="skillEmpty" class="empty hidden">No skills found.</p>
+    </section>
+
+
+    <!-- STUDENTS PAGE -->
+    <section id="students" class="page">
+        <h1>Explore Students</h1>
+        <p class="subtitle">
+            Find students who can teach you and learn from you.
+        </p>
+
+        <div class="search-area">
+            <input type="text" id="studentSearch"
+                   placeholder="Search by student name or skill...">
+            <select id="studentCategoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Programming">Programming</option>
+                <option value="Design">Design</option>
+                <option value="Languages">Languages</option>
+                <option value="Creative Arts">Creative Arts</option>
+                <option value="Academic">Academic</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div id="studentCards" class="student-grid"></div>
+        <p id="studentEmpty" class="empty hidden">
+            No students found. Try another search.
+        </p>
+    </section>
+
+
+    <!-- UPLOAD SKILLS PAGE -->
+    <section id="upload" class="page">
+        <h1>Share Your Skills</h1>
+        <p class="subtitle">
+            Tell other students what you can teach and what you want to learn.
+        </p>
+
+        <form id="skillForm" class="form-card">
+
+            <label for="teachSkill">Skill I Can Teach</label>
+            <input type="text" id="teachSkill"
+                   placeholder="Example: HTML, Drawing, C++" required>
+
+            <label for="learnSkill">Skill I Want to Learn</label>
+            <input type="text" id="learnSkill"
+                   placeholder="Example: Java, Photoshop, Python" required>
+
+            <label for="skillCategory">Category</label>
+            <select id="skillCategory" required>
+                <option value="">Select a category</option>
+                <option>Programming</option>
+                <option>Design</option>
+                <option>Languages</option>
+                <option>Creative Arts</option>
+                <option>Academic</option>
+                <option>Other</option>
+            </select>
+
+            <label for="skillDescription">About My Skills</label>
+            <textarea id="skillDescription"
+                      placeholder="Describe your experience and what you can help others learn..."
+                      required></textarea>
+
+            <label for="availability">Availability</label>
+            <select id="availability" required>
+                <option value="">Select availability</option>
+                <option>Weekdays</option>
+                <option>Weekends</option>
+                <option>Evenings</option>
+                <option>Flexible</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Publish My Skills
+            </button>
+
+            <p id="formMessage"></p>
+        </form>
+    </section>
+
+
+    <!-- CONNECTIONS PAGE -->
+    <section id="connections" class="page">
+        <h1>My Connections</h1>
+        <p class="subtitle">
+            Manage requests and start exchanging skills.
+        </p>
+
+        <div class="connection-section">
+            <h2>Incoming Requests</h2>
+            <div id="incomingRequests"></div>
+        </div>
+
+        <div class="connection-section">
+            <h2>Sent Requests</h2>
+            <div id="sentRequests"></div>
+        </div>
+
+        <div class="connection-section">
+            <h2>Accepted Connections</h2>
+            <div id="acceptedConnections"></div>
+        </div>
+    </section>
+
+
+    <!-- SKILL EXCHANGE DETAILS PAGE -->
+    <section id="exchange" class="page">
+        <button class="secondary-btn" onclick="showPage('connections')">
+            ← Back to Connections
+        </button>
+
+        <h1>My Skill Exchange</h1>
+        <p class="subtitle">
+            Plan how you and your partner will teach each other.
+        </p>
+
+        <div id="exchangeDetails"></div>
+
+        <div class="form-card planner">
+            <h2>Plan a Learning Session</h2>
+
+            <form id="sessionForm">
+                <label for="sessionSkill">Skill to Learn / Teach</label>
+                <input type="text" id="sessionSkill"
+                       placeholder="Example: C++ basics" required>
+
+                <label for="sessionDate">Session Date</label>
+                <input type="date" id="sessionDate" required>
+
+                <label for="sessionTime">Session Time</label>
+                <input type="time" id="sessionTime" required>
+
+                <label for="sessionNotes">Session Plan</label>
+                <textarea id="sessionNotes"
+                          placeholder="Example: Learn variables and data types"
+                          required></textarea>
+
+                <button type="submit" class="primary-btn">
+                    Save Session
+                </button>
+            </form>
+
+            <h2 class="session-heading">Planned Sessions</h2>
+            <div id="sessionList"></div>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div id="authModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeAuth()">×</button>
+
+        <h2 id="authTitle">Student Login</h2>
+        <p id="authDescription">Enter your student details.</p>
+
+        <form id="authForm">
+            <div id="nameField" class="hidden">
+                <label for="accountNameInput">Full Name</label>
+                <input type="text" id="accountNameInput"
+                       placeholder="Enter your name">
+            </div>
+
+            <label for="studentIdInput">Student ID</label>
+            <input type="text" id="studentIdInput"
+                   placeholder="Enter your student ID" required>
+
+            <button type="submit" class="primary-btn" id="authSubmit">
+                Login
+            </button>
+        </form>
+
+        <p id="authSwitch">
+            New student?
+            <a href="#" onclick="openAuth('signup'); return false;">Create an account</a>
+        </p>
+        <p id="authMessage"></p>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+    <p>SkillBridge © 2026 | Learn Together. Grow Together.</p>
+</footer>
+
+</body>
+</html>
